@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Trafic de mon PC</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="jeton" content="__JETON__">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"></head><body>
+<header id="head"><div class="band"><div class="in">
+<div class="top"><span>Trafic de mon PC <small>version __VERSION__</small></span><span id="quand"></span></div>
+<div class="say"><h1 id="title" aria-live="polite">Lecture du trafic</h1><div>
+<div id="texte"></div><div class="act" id="act"></div></div></div>
+<dl class="facts" id="facts" hidden></dl>
+</div></div></header>
+<main>
+<section class="band"><div class="in"><h2>Qui parle à qui aujourd’hui</h2><p class="soft" id="total"></p>
+<div class="chips" id="chips"></div>
+<div class="map"><svg id="flow" role="img" aria-label="Flux entre les applications et les services contactés. Le détail est dans le tableau en bas de page."></svg><div class="tell" id="tell" aria-live="polite"></div></div></div></section>
+<section class="band sum"><div class="in two"><div><h2>Ta journée</h2><p class="soft">Données échangées par heure, en Mo</p><p class="tip" id="tip"></p><svg id="day" height="250" role="img" aria-label="Volume échangé par heure"></svg></div>
+<div><h2>Ce qui vient de se passer</h2><ul class="log" id="log"></ul></div></div></section>
+<section class="band sum"><div class="in"><h2>Toutes les connexions</h2><label class="soft" for="q">Chercher une application ou un service</label><br><input id="q" type="search" placeholder="Par exemple : Microsoft">
+<table class="stack"><thead><tr><th>Application</th><th>Service contacté</th><th>Reçu</th><th>Envoyé</th><th>Avis</th></tr></thead><tbody id="rows"></tbody></table><p id="none" class="soft" hidden>Aucune connexion ne correspond.</p></div></section>
+<section class="band sum"><div class="in"><h2>Ce que l’IA a le droit de voir</h2>
+<div class="two"><div id="iaetat"></div><div id="iafile"></div></div>
+<details id="d1"><summary>Tout ce qui a été envoyé</summary><div id="iajournal"></div></details>
+<details id="d2"><summary>Ce qui reste sur ton PC</summary><div id="iagardes"></div></details>
+<details id="d3"><summary>La consigne donnée à l’IA avec chaque envoi</summary><p id="consigne"></p></details></div></section>
+</main><script src="/app.js"></script></body></html>

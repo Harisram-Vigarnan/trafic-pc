@@ -1,0 +1,28 @@
+<!-- Sysmon note seulement quel programme ouvre quelle connexion et quel nom de site il demande.
+     Les autres événements (lignes de commande, fichiers, registre) restent coupés. -->
+<Sysmon schemaversion="4.90">
+  <EventFiltering>
+    <ProcessCreate onmatch="include" />
+    <FileCreateTime onmatch="include" />
+    <NetworkConnect onmatch="exclude">
+      <DestinationIp condition="is">127.0.0.1</DestinationIp>
+      <DestinationIp condition="is">0:0:0:0:0:0:0:1</DestinationIp>
+    </NetworkConnect>
+    <ProcessTerminate onmatch="include" />
+    <DriverLoad onmatch="include" />
+    <ImageLoad onmatch="include" />
+    <CreateRemoteThread onmatch="include" />
+    <RawAccessRead onmatch="include" />
+    <ProcessAccess onmatch="include" />
+    <FileCreate onmatch="include" />
+    <RegistryEvent onmatch="include" />
+    <FileCreateStreamHash onmatch="include" />
+    <PipeEvent onmatch="include" />
+    <WmiEvent onmatch="include" />
+    <DnsQuery onmatch="exclude" />
+    <FileDelete onmatch="include" />
+    <ClipboardChange onmatch="include" />
+    <ProcessTampering onmatch="include" />
+    <FileDeleteDetected onmatch="include" />
+  </EventFiltering>
+</Sysmon>
